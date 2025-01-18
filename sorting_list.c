@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sorting_list.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 20:09:53 by aayad             #+#    #+#             */
+/*   Updated: 2025/01/18 20:09:55 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	sort_small_list(t_list **stack_a)
@@ -16,7 +28,7 @@ void	sort_small_list(t_list **stack_a)
 void	sort_medium_list(t_list **stack_a, t_list **stack_b)
 {
 	int	min_value;
-	int position;
+	int	position;
 
 	while (ft_lstsize(*stack_a) > 3)
 	{
@@ -33,16 +45,16 @@ void	sort_medium_list(t_list **stack_a, t_list **stack_b)
 				reverse_a(stack_a);
 		}
 		if ((*stack_a)->content == min_value)
-			push_b(stack_b,stack_a);
+			push_b(stack_b, stack_a);
 	}
 	sort_small_list(stack_a);
-	while(*stack_b)
-		push_a(stack_a,stack_b);
+	while (*stack_b)
+		push_a(stack_a, stack_b);
 }
 
 void	sort_big_list(t_list **stack_a, t_list **stack_b)
 {
 	index_number(stack_a);
-	 process_stack_a(stack_a, stack_b);
-	 process_stack_b(stack_a, stack_b);
+	process_stack_a(stack_a, stack_b);
+	process_stack_b(stack_a, stack_b);
 }

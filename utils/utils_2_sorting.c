@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils_2_sorting.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 20:02:08 by aayad             #+#    #+#             */
+/*   Updated: 2025/01/18 20:02:49 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
 static int	ft_range(int len)
@@ -36,9 +48,9 @@ void	process_stack_a(t_list **stack_a, t_list **stack_b)
 
 void	process_stack_b(t_list **stack_a, t_list **stack_b)
 {
-	int len;
-	int max_value;
-	int positon;
+	int	len;
+	int	max_value;
+	int	positon;
 
 	len = ft_lstsize(*stack_b);
 	while (len && *stack_b)

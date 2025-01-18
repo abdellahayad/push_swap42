@@ -6,7 +6,7 @@
 #    By: aayad <aayad@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/18 12:07:41 by aayad             #+#    #+#              #
-#    Updated: 2025/01/18 14:37:43 by aayad            ###   ########.fr        #
+#    Updated: 2025/01/18 21:30:15 by aayad            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,8 +15,7 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC_DIR = utils operations parsing
-SRC = $(wildcard $(addsuffix /*.c, $(SRC_DIR))) push_swap.c sorting_list.c
+SRC = $(wildcard operations/*.c parsing/*.c utils/*.c *.c)
 
 OBJ = $(SRC:.c=.o)
 

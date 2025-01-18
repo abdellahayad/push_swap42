@@ -1,5 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 20:09:22 by aayad             #+#    #+#             */
+/*   Updated: 2025/01/18 20:09:24 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include <stdio.h>
 
 void	sort_opeations(t_list **stack_a, t_list **stack_b)
 {
@@ -23,13 +34,14 @@ void	sort_opeations(t_list **stack_a, t_list **stack_b)
 		sort_medium_list(stack_a, stack_b);
 	else if (len > 5)
 		sort_big_list(stack_a, stack_b);
+	list_clear(stack_a);
 }
 
 int	main(int ac, char **av)
 {
-	char **list;
-	t_list *stack_a;
-	t_list *stack_b;
+	char	**list;
+	t_list	*stack_a;
+	t_list	*stack_b;
 
 	if (ac < 2)
 		return (0);
@@ -41,13 +53,6 @@ int	main(int ac, char **av)
 	stack_a = create_stack_a(list);
 	free_list(list);
 	stack_b = NULL;
-
 	sort_opeations(&stack_a, &stack_b);
-
-	t_list *temp = stack_a;
-	while (temp)
-	{
-		printf("%d--->%d\n", temp->content, temp->index);
-		temp = temp->next;
-	}
+	return (0);
 }

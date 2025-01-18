@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checkers.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 20:06:27 by aayad             #+#    #+#             */
+/*   Updated: 2025/01/18 20:06:32 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
 int	stack_a_is_sorted(t_list *stack_a)
@@ -13,8 +25,8 @@ int	stack_a_is_sorted(t_list *stack_a)
 
 int	is_duplicate(t_list *list)
 {
-	t_list *runner;
-	t_list *current;
+	t_list	*runner;
+	t_list	*current;
 
 	current = list;
 	while (current)
@@ -30,7 +42,6 @@ int	is_duplicate(t_list *list)
 	}
 	return (0);
 }
-
 
 int	check_if_digit(char **list)
 {

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parssing_1_function.c                              :+:      :+:    :+:   */
+/*   parssing.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 15:08:28 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/18 13:41:11 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/18 20:07:42 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,18 +42,19 @@ char	**concanecate_args(char **av)
 
 t_list	*create_stack_a(char **av)
 {
-	t_list *temp;
-	t_list *new_node;
-	int i;
-	long num;
+	t_list	*temp;
+	t_list	*new_node;
+	int		i;
+	long	num;
 
 	temp = NULL;
 	i = 0;
 	while (av[i])
 	{
+		new_node = ft_lstnew(num);
 		num = ft_atoi(av[i]);
 		if (num > 2147483647 || num < -2147483648
-			|| !(new_node = ft_lstnew(num)))
+			|| !(new_node))
 		{
 			free_list(av);
 			write(2, "ERROR\n", 6);
@@ -61,7 +62,6 @@ t_list	*create_stack_a(char **av)
 		}
 		ft_lstadd_back(&temp, new_node);
 		i++;
-	}	write(1, "ss\n", 3);
-
+	}
 	return (temp);
 }
