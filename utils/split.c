@@ -1,22 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_split.c                                         :+:      :+:    :+:   */
+/*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 12:08:03 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/07 18:09:35 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/18 13:41:17 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
+#include "../push_swap.h"
 
-static int     count_word(char const *str, char c)
+static int	count_word(char const *str, char c)
 {
-	int		count;
-	int		word;
+	int	count;
+	int	word;
 
 	count = 0;
 	word = 0;
@@ -36,7 +35,7 @@ static int     count_word(char const *str, char c)
 
 static char	*copy_the_word(char const *str, char c)
 {
-	char 	*word;
+	char	*word;
 	int		i;
 
 	i = 0;
@@ -55,39 +54,39 @@ static char	*copy_the_word(char const *str, char c)
 	return (word);
 }
 
-static void free_arr(char **arr, int size)
+static void	free_arr(char **arr, int size)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (i < size)
-    {
-        free(arr[i]);
-        i++;
-    }
-    free(arr);
+	i = 0;
+	while (i < size)
+	{
+		free(arr[i]);
+		i++;
+	}
+	free(arr);
 }
 
-char **ft_split(char const *str, char c)
+char	**ft_split(char const *str, char c)
 {
-	char **arr;
+	char	**arr;
 	int		i;
-	
+
 	if (!str)
 		return (NULL);
-	arr = malloc((count_word(str,c) + 1) * sizeof(char *));
+	arr = malloc((count_word(str, c) + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
 	i = 0;
-	while(*str)
+	while (*str)
 	{
 		while (*str && *str == c)
 			str++;
 		if (*str)
 		{
-			arr[i] = copy_the_word(str,c);
+			arr[i] = copy_the_word(str, c);
 			if (!arr[i])
-				return(free_arr(arr, i), NULL);
+				return (free_arr(arr, i), NULL);
 			i++;
 		}
 		while (*str && *str != c)
