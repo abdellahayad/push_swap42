@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 20:09:22 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/18 20:09:24 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/19 13:38:06 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,10 @@ int	main(int ac, char **av)
 	if (ac < 2)
 		return (0);
 	if (check_args(av) == 1)
-		return (write(2, "ERROR\n", 6), 1);
+		return (write(2, "Error\n", 6), 1);
 	list = concanecate_args(av);
 	if (check_if_digit(list) == 1)
-		return (write(2, "ERROR\n", 6), 1);
+		return (write(2, "Error\n", 6), 1);
 	stack_a = create_stack_a(list);
 	free_list(list);
 	stack_b = NULL;
