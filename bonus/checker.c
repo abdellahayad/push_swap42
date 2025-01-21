@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 10:49:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 18:52:56 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 20:17:31 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,15 +103,11 @@ int	process_stdin(t_list **stack_a, t_list **stack_b)
 	else
 		return(write(1, "KO\n", 3),list_clear(stack_a), 1);
 	return (0);
-	list_clear(stack_a);
 }
-void f()
-{
-	system("leaks checker");
-}
+
 int	main(int ac, char **av)
 {
-	atexit(f);
+	
 	char	**list;
 	t_list	*stack_a;
 	t_list	*stack_b;
