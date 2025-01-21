@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 15:08:28 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/18 20:07:42 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 18:35:31 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,8 @@ t_list	*create_stack_a(char **av)
 	i = 0;
 	while (av[i])
 	{
-		new_node = ft_lstnew(num);
 		num = ft_atoi(av[i]);
+		new_node = ft_lstnew(num);
 		if (num > 2147483647 || num < -2147483648
 			|| !(new_node))
 		{

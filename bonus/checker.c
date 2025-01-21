@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 10:49:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 12:01:45 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 18:52:56 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,17 +98,20 @@ int	process_stdin(t_list **stack_a, t_list **stack_b)
 		}
 	}
 	free(input_line);
-	if (is_duplicate(*stack_a) == 1)
-		return (write(2, "Error\n", 6), 1);
 	if (stack_a_is_sorted(*stack_a) == 1)
 		return(write(1, "OK\n", 3),list_clear(stack_a), 0);
 	else
 		return(write(1, "KO\n", 3),list_clear(stack_a), 1);
 	return (0);
+	list_clear(stack_a);
 }
-
+void f()
+{
+	system("leaks checker");
+}
 int	main(int ac, char **av)
 {
+	atexit(f);
 	char	**list;
 	t_list	*stack_a;
 	t_list	*stack_b;
@@ -123,6 +126,14 @@ int	main(int ac, char **av)
 	stack_a = create_stack_a(list);
 	free_list(list);
 	stack_b = NULL;
+	if (is_duplicate(stack_a) == 1)
+	{
+		write(2, "Error\n", 6);
+		list_clear(&stack_a);
+		exit(1);
+	}
+	if (stack_a_is_sorted(stack_a) == 1)
+		return(write(2, "Error\n", 6),list_clear(&stack_a), 0);
 	process_stdin(&stack_a, &stack_b);
 	return (0);
 }
