@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 14:51:37 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/17 11:06:24 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 11:55:24 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,19 +26,19 @@ typedef struct s_list
 
 int					ft_lstsize(t_list *lst);
 t_list				*ft_lstnew(int content);
-void				swap_a(t_list **list_a);
-void				swap_b(t_list **list_b);
+void				swap_a(t_list **list_a, int ok);
+void				swap_b(t_list **list_b, int ok);
 void				swap_a_and_b(t_list **list_a, t_list **list_b);
 void				ft_lstadd_front(t_list **lst, t_list *new);
 void				ft_lstadd_back(t_list **lst, t_list *new);
 t_list				*ft_lstlast(t_list *lst);
-void				push_a(t_list **list_a, t_list **list_b);
-void				push_b(t_list **list_b, t_list **list_a);
-void				rotate_a(t_list **list_a);
-void				rotate_b(t_list **list_b);
+void				push_a(t_list **list_a, t_list **list_b, int ok);
+void				push_b(t_list **list_b, t_list **list_a, int ok);
+void				rotate_a(t_list **list_a, int ok);
+void				rotate_b(t_list **list_b, int ok);
 void				rotate_a_and_b(t_list **list_a, t_list **list_b);
-void				reverse_a(t_list **list_a);
-void				reverse_b(t_list **list_b);
+void				reverse_a(t_list **list_a, int ok);
+void				reverse_b(t_list **list_b, int ok);
 void				reverse_a_and_b(t_list **list_a, t_list **list_b);
 int					check_args(char **args);
 char				*ft_strcat(char *s1, char *s2);

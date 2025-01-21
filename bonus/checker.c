@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 10:49:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 10:04:52 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 12:01:45 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,18 +24,18 @@ char	*get_next_line(int fd)
 	while (read(fd, buff, 1) > 0)
 	{
 		str[i] = buff[0];
+		str[i + 1] = '\0';
 		if (str[i] == '\n')
 			break ;
 		i++;
 	}
-	str[i] = '\0';
 	if (str[0] == '\0')
 		return (NULL);
 	line = malloc((i + 1) * sizeof(char));
 	if (!line)
 		return (NULL);
-	i = 0;
-	while (str[i++])
+	i = -1;
+	while (str[++i])
 		line[i] = str[i];
 	line[i] = '\0';
 	return (line);
@@ -54,25 +54,25 @@ int	ft_strcmp(char *s1, char *s2)
 int	execute_command(char *input_line, t_list **stack_a, t_list **stack_b)
 {
 	if (ft_strcmp("sa\n", input_line) == 0)
-		swap_a(stack_a);
+		swap_a(stack_a, 0);
 	else if (ft_strcmp("sb\n", input_line) == 0)
-		swap_b(stack_b);
+		swap_b(stack_b, 0);
 	else if (ft_strcmp("ss\n", input_line) == 0)
 		swap_a_and_b(stack_a, stack_b);
 	else if (ft_strcmp("pa\n", input_line) == 0)
-		push_a(stack_a, stack_b);
+		push_a(stack_a, stack_b, 0);
 	else if (ft_strcmp("pb\n", input_line) == 0)
-		push_b(stack_b, stack_a);
+		push_b(stack_b, stack_a, 0);
 	else if (ft_strcmp("ra\n", input_line) == 0)
-		rotate_a(stack_a);
+		rotate_a(stack_a, 0);
 	else if (ft_strcmp("rb\n", input_line) == 0)
-		rotate_b(stack_b);
+		rotate_b(stack_b, 0);
 	else if (ft_strcmp("rr\n", input_line) == 0)
 		rotate_a_and_b(stack_a, stack_b);
 	else if (ft_strcmp("rra\n", input_line) == 0)
-		reverse_a(stack_a);
+		reverse_a(stack_a, 0);
 	else if (ft_strcmp("rrb\n", input_line) == 0)
-		reverse_b(stack_b);
+		reverse_b(stack_b, 0);
 	else if (ft_strcmp("rrr\n", input_line) == 0)
 		reverse_a_and_b(stack_a, stack_b);
 	else
@@ -98,6 +98,8 @@ int	process_stdin(t_list **stack_a, t_list **stack_b)
 		}
 	}
 	free(input_line);
+	if (is_duplicate(*stack_a) == 1)
+		return (write(2, "Error\n", 6), 1);
 	if (stack_a_is_sorted(*stack_a) == 1)
 		return(write(1, "OK\n", 3),list_clear(stack_a), 0);
 	else

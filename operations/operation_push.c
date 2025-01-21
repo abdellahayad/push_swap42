@@ -6,13 +6,13 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 18:37:48 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/18 20:05:13 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 11:56:08 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	push_a(t_list **list_a, t_list **list_b)
+void	push_a(t_list **list_a, t_list **list_b, int ok)
 {
 	t_list	*temp;
 
@@ -22,10 +22,11 @@ void	push_a(t_list **list_a, t_list **list_b)
 		*list_b = (*list_b)->next;
 		ft_lstadd_front(list_a, temp);
 	}
-	write(1, "pa\n", 3);
+	if (ok == 1)
+		write(1, "pa\n", 3);
 }
 
-void	push_b(t_list **list_b, t_list **list_a)
+void	push_b(t_list **list_b, t_list **list_a, int ok)
 {
 	t_list	*temp;
 
@@ -35,5 +36,6 @@ void	push_b(t_list **list_b, t_list **list_a)
 		*list_a = (*list_a)->next;
 		ft_lstadd_front(list_b, temp);
 	}
-	write(1, "pb\n", 3);
+	if (ok == 1)
+		write(1, "pb\n", 3);
 }

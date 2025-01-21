@@ -6,13 +6,13 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 12:27:27 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/18 20:05:25 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/21 11:56:58 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	reverse_a(t_list **list_a)
+void	reverse_a(t_list **list_a, int ok)
 {
 	t_list	*temp;
 	t_list	*second_last;
@@ -26,10 +26,11 @@ void	reverse_a(t_list **list_a)
 		second_last->next = NULL;
 		ft_lstadd_front(list_a, temp);
 	}
-	write(1, "rra\n", 4);
+	if (ok == 1)
+		write(1, "rra\n", 4);
 }
 
-void	reverse_b(t_list **list_b)
+void	reverse_b(t_list **list_b, int ok)
 {
 	t_list	*temp;
 	t_list	*second_last;
@@ -43,15 +44,15 @@ void	reverse_b(t_list **list_b)
 		second_last->next = NULL;
 		ft_lstadd_front(list_b, temp);
 	}
-	write(1, "rrb\n", 4);
+	if (ok == 1)
+		write(1, "rrb\n", 4);
 }
 
 void	reverse_a_and_b(t_list **list_a, t_list **list_b)
 {
 	if (ft_lstsize(*list_a) > 1 && ft_lstsize(*list_b) > 1)
 	{
-		reverse_a(list_a);
-		reverse_b(list_b);
+		reverse_a(list_a, 0);
+		reverse_b(list_b, 0);
 	}
-	write(1, "rrr\n", 4);
 }
