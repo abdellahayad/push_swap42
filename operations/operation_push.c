@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 18:37:48 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 11:56:08 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/22 16:06:55 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 void	push_a(t_list **list_a, t_list **list_b, int ok)
 {
 	t_list	*temp;
-
+	if (*list_b == NULL)
+		return ;
 	if (ft_lstsize(*list_b) >= 0)
 	{
 		temp = *list_b;
@@ -29,7 +30,8 @@ void	push_a(t_list **list_a, t_list **list_b, int ok)
 void	push_b(t_list **list_b, t_list **list_a, int ok)
 {
 	t_list	*temp;
-
+	if (*list_a == NULL)
+		return ;
 	if (ft_lstsize(*list_b) >= 0)
 	{
 		temp = *list_a;

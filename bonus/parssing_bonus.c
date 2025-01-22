@@ -1,0 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parssing_bonus.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/06 15:08:28 by aayad             #+#    #+#             */
+/*   Updated: 2025/01/22 16:24:42 by aayad            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "checker.h"
+
+char	**concanecate_args(char **av)
+{
+	char	*string;
+	char	**list;
+	int		total_length;
+	int		i;
+
+	total_length = 0;
+	i = 1;
+	while (av[i])
+		total_length += ft_strlen(av[i++]) + 1;
+	string = malloc(total_length + 1);
+	if (!string)
+		return (NULL);
+	string[0] = '\0';
+	i = 1;
+	while (av[i])
+	{
+		ft_strcat(string, av[i]);
+		if (av[i + 1])
+			ft_strcat(string, " ");
+		i++;
+	}
+	list = ft_split(string, ' ');
+	free(string);
+	return (list);
+}
+
+t_list	*create_stack_a(char **av)
+{
+	t_list	*temp;
+	t_list	*new_node;
+	int		i;
+	long	num;
+
+	temp = NULL;
+	i = 0;
+	while (av[i])
+	{
+		num = ft_atoi(av[i]);
+		new_node = ft_lstnew(num);
+		if (num > 2147483647 || num < -2147483648
+			|| !(new_node))
+		{
+			free_list(av);
+			write(2, "ERROR\n", 6);
+			exit(0);
+		}
+		ft_lstadd_back(&temp, new_node);
+		i++;
+	}
+	return (temp);
+}

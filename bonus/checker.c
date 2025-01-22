@@ -6,11 +6,11 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 10:49:41 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 20:17:31 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/22 20:02:46 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "checker.h"
 
 char	*get_next_line(int fd)
 {
@@ -92,22 +92,25 @@ int	process_stdin(t_list **stack_a, t_list **stack_b)
 			break ;
 		if (execute_command(input_line, stack_a, stack_b) == 1)
 		{
-			return (write(2, "Error\n", 6), 1);
-			free(input_line);
-			list_clear(stack_a);	
+			return (write(2, "Error\n", 6), free(input_line), list_clear(stack_a), 1);
 		}
+		free(input_line);
 	}
-	free(input_line);
+	if (!*stack_a)
+		return (list_clear(stack_b), 1);
 	if (stack_a_is_sorted(*stack_a) == 1)
-		return(write(1, "OK\n", 3),list_clear(stack_a), 0);
+		return(write(1, "OK\n", 3), list_clear(stack_a), 0);
 	else
-		return(write(1, "KO\n", 3),list_clear(stack_a), 1);
+		return(write(1, "KO\n", 3), list_clear(stack_a), 1);
 	return (0);
 }
-
+void f()
+{
+	system("leaks checker");
+}
 int	main(int ac, char **av)
 {
-	
+	atexit(f);
 	char	**list;
 	t_list	*stack_a;
 	t_list	*stack_b;
@@ -128,8 +131,6 @@ int	main(int ac, char **av)
 		list_clear(&stack_a);
 		exit(1);
 	}
-	if (stack_a_is_sorted(stack_a) == 1)
-		return(write(2, "Error\n", 6),list_clear(&stack_a), 0);
 	process_stdin(&stack_a, &stack_b);
 	return (0);
 }

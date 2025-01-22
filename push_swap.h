@@ -6,14 +6,13 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 14:51:37 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 11:55:24 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/22 16:14:31 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
