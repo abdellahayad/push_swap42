@@ -6,7 +6,7 @@
 #    By: aayad <aayad@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/18 12:07:41 by aayad             #+#    #+#              #
-#    Updated: 2025/01/22 21:09:24 by aayad            ###   ########.fr        #
+#    Updated: 2025/01/22 21:58:07 by aayad            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,11 +38,10 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o push_swap
 
-bonus/%.o: bonus/%.c checker.h
+bonus/%.o: bonus/%.c bonus/checker.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 bonus: $(OBJBONUS)
-
 	$(CC) $(FLAG) $(BONUS) -o checker
 
 %.o: %.c push_swap.h

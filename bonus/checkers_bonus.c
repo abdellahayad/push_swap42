@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 20:06:27 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/22 19:54:39 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/22 22:08:44 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ int	check_if_digit(char **list)
 	int	j;
 
 	i = 0;
+	if (list == NULL)
+		return (0);
 	while (list[i])
 	{
 		j = 0;
