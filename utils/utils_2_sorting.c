@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 20:02:08 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/21 13:02:57 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/23 16:05:08 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,10 @@ static int	ft_range(int len)
 
 static int	is_com_found(t_list **stack_a, int size)
 {
-	int	dif;
-	int	count;
-	t_list *temp;
-	
+	int		dif;
+	int		count;
+	t_list	*temp;
+
 	count = 0;
 	temp = *stack_a;
 	while (temp && temp->next)
@@ -37,7 +37,6 @@ static int	is_com_found(t_list **stack_a, int size)
 	if ((float)count / size >= 0.6)
 		return (1);
 	return (0);
-		
 }
 
 void	process_stack_a(t_list **stack_a, t_list **stack_b)

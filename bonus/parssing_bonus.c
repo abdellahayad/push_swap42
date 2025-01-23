@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 15:08:28 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/22 22:18:39 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/23 13:32:28 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ t_list	*create_stack_a(char **av)
 			|| !(new_node))
 		{
 			free_list(av);
-			write(2, "ERROR\n", 6);
+			write(2, "Error\n", 6);
 			exit(0);
 		}
 		ft_lstadd_back(&temp, new_node);

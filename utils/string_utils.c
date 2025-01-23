@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/06 12:32:55 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/22 21:15:12 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/23 13:43:50 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ long	ft_atoi(const char *str)
 		i++;
 	while (ft_isdigit(str[i]))
 	{
-		if ((result > 2147483647 && sign == 1) || ((result > 2147483648 && sign == -1)))
+		if ((result > 2147483647 && sign == 1)
+			|| ((result > 2147483648 && sign == -1)))
 			return (2147483648);
 		result = (result * 10) + (str[i] - 48);
 		i++;

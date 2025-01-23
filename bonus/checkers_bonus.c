@@ -6,7 +6,7 @@
 /*   By: aayad <aayad@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 20:06:27 by aayad             #+#    #+#             */
-/*   Updated: 2025/01/22 22:08:44 by aayad            ###   ########.fr       */
+/*   Updated: 2025/01/23 13:48:26 by aayad            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ int	is_duplicate(t_list *list)
 	t_list	*runner;
 	t_list	*current;
 
-if (!list)
-	return (0);
+	if (!list)
+		return (0);
 	current = list;
 	while (current)
 	{
