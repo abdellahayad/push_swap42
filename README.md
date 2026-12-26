@@ -2,6 +2,10 @@
 
 Sorts a list of integers using two stacks and a limited set of operations, with as few moves as possible. Built in C as part of the 42 curriculum at 1337.
 
+![push_swap sorting 100 numbers](docs/demo.gif)
+
+*Visualisation of the moves push_swap prints for 100 random numbers (570 moves here)*
+
 ## Approach
 
 - **Up to 3 numbers:** a few direct comparisons
